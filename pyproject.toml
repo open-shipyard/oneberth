@@ -6,11 +6,13 @@ members = ["python/*"]
 
 [tool.uv.sources]
 oneberth = { workspace = true }
+oneberth-access = { workspace = true }
 
 [dependency-groups]
 dev = [
     # The adapters' extras, for their tests. The core's tests import none of it.
     "oneberth[postgres,providers,web]",
+    "oneberth-access[shell]",
     "mypy>=2",
     # The browser journey. The browser itself is installed apart; without it,
     # that test skips.
@@ -27,8 +29,8 @@ line-length = 88
 # The packages need 3.11; this root has no [project] for ruff to read it from.
 target-version = "py311"
 # Every package keeps its importable code in python/<name>/src, so isort can
-# tell first-party imports from third-party ones.
-src = ["python/*/src"]
+# tell first-party imports from third-party ones. The examples run from examples/.
+src = ["python/*/src", "examples"]
 # The specs' snippets are illustrations, and ts/ has its own tooling.
 extend-exclude = ["docs", "ts"]
 
@@ -42,10 +44,26 @@ files = [
     "conftest.py",
     "python/*/src",
     "python/*/tests",
+    "examples/todo",
+    "examples/notes",
+    "examples/tests",
 ]
+# The examples import their own packages, todo and notes, from examples/.
+mypy_path = "examples"
+
+# Authlib ships no type hints.
+[[tool.mypy.overrides]]
+module = ["authlib.*"]
+ignore_missing_imports = true
 
 [tool.pytest.ini_options]
-testpaths = ["python/oneberth/tests"]
+testpaths = [
+    "python/oneberth/tests",
+    "python/oneberth-access/tests",
+    "examples/tests",
+]
+# The examples' tests import todo and notes, which run from examples/.
+pythonpath = ["examples"]
 addopts = [
     "--strict-config",
     "--strict-markers",

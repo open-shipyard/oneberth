@@ -25,3 +25,5 @@ dist/
 
 .auto-review/
 tmp/
+# The examples keep their SQLite files here
+examples/*/data/
