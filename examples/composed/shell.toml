@@ -1,0 +1,14 @@
+# Copyright 2026 The oneberth Authors
+# SPDX-License-Identifier: Apache-2.0
+
+# The shell: oneberth's icon rail over the two applications.
+#
+#     uv run python -m oneberth_access.shell composed/shell.toml
+#
+# The addresses of the applications, in the order of the rail. The shell asks
+# each one for its title and its icon, from the browser.
+
+applications = [
+    "http://localhost:8010",
+    "http://localhost:8020",
+]
